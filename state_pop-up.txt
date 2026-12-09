@@ -1,0 +1,13 @@
+var state = $feature.NAME
+var plants = FeatureSetByName($map, "Renewable Power Plants (1 MW+)", ["*"], false)
+var inside = Intersects(plants, $feature)
+var n = Count(inside)
+
+var msg = "<b>" + state + "</b>: no plants listed"
+if (n > 0) {
+  var total = Sum(inside, "Total_MW")
+  var renew = Sum(inside, "Renew_MW")
+  msg = "In this dataset, there are <b>" + n + "</b> plants with renewable capacity (1 MW or more) in <b>" + state + "</b>, with " + Text(total, "#,##0") + " MW total capacity"
+    if (total > 0) { msg += ", of which <b>" + Text(((Sum(inside, "Renew_MW"))/(Sum(inside, "Total_MW"))*100), '##.#') + "%" + " is renewable</b>" }
+  msg += "." }
+return { type: "text", text: msg }

@@ -1,0 +1,10 @@
+var total = $feature.Total_MW
+var renew = $feature.Renew_MW
+if (IsEmpty(total) || IsEmpty(renew) || total == 0) { return "No data" }
+
+var share = Round(renew / total * 100, 1)
+return When(
+  share < 50, "< 50% renewable",
+  share < 100, "50-99% renewable",
+  "100% renewable"
+)

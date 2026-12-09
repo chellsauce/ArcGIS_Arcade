@@ -1,0 +1,18 @@
+var total = $feature.Total_MW
+var renewable = $feature.Renew_MW
+var plant = $feature.Facility
+var source = $feature.PrimSource
+var primeSourceFset = FeatureSetByName($map, "Renewable Power Plants (1 MW+)",
+['Country','PrimSource'], true)
+var sourceOther = Filter(primeSourceFset, "PrimSource = 'Other'")
+if (IsEmpty(total) || IsEmpty(renewable) || total == 0) { return {type: "text", text: source + ": share not available"} }
+var percent_renew = Round(renewable/total * 100, 1)
+var primaryRenewEnergy = $feature.PrimRenew
+var colour = When(percent_renew < 50, "#c62828", percent_renew < 100, "#ef6c00", "#2e7d32")
+var main = $feature.PrimRenew
+var extra = ""
+if (percent_renew < 50 && !IsEmpty(main)) { extra = " (" + main + ")" }
+
+var renewTL = `<b>${plant}</b> power plant mainly runs on <b>${source}</b> as energy source.<br><span style="color:${colour}"><b>${percent_renew}% renewable</b></span>${extra} of ${Text(total, "#,##0.0")} MW total capacity.`
+
+return {type: "text", text: renewTL}

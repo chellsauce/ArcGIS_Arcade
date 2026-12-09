@@ -1,0 +1,4 @@
+var facility = DefaultValue($feature.Facility, "Unnamed plant")
+var mw = $feature.Total_MW
+if (IsEmpty(mw)) { return facility }
+return facility + TextFormatting.NewLine + Text(mw, "#,##0.0") + " MW"
