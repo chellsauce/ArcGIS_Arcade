@@ -18,9 +18,19 @@ There are two datasets involved in this project: renewable power plants in North
 
 Two major outputs obtained: pop-ups for power plants and the state where they stand. 
 
-For the plants pop-up, I want to show the plant's capacity, the type of energy they primary produce, and the percentage of green/renewable energy generated, so I used these attributes from the power plant's dataset: Total Capacity (MW), Total Renewable Capacity (MW) and Primary Energy Source. 
+For the plants pop-up, I want to show:
+- the plant's capacity,
+- the type of energy they primary produce, and
+- the percentage of green/renewable energy generated.
 
-For the state pop-up, I want to show the number of plants, total capacity produced by plants, and the percentage of renewable energy, all in a corresponding state based on the power plant dataset. I also need a shapefile to determine the boundaries of each state/province, so I used the world administrative divisions dataset. For the attributes I used in the state pop-up, it's similar with the attributes I used for plants pop-up, and also the State/Province/Territory attribute from the divisions dataset.
+To produce this, I used these attributes from the power plant's dataset: Total Capacity (MW), Total Renewable Capacity (MW) and Primary Energy Source. 
+
+For the state pop-up, I want to show for each corresponding state:
+- the number of plants,
+- total capacity produced by plants, and
+- the percentage of renewable energy
+
+I also need a boundary layer to determine the boundaries of each state/province, so I used the world administrative divisions dataset. For the attributes I used, it's similar with the attributes I used for plants pop-up, and also the State/Province/Territory attribute from the divisions dataset. The plants are matched to a state by location, using a specific query through Arcade.
 
 To give you an idea, here are the results:
 
@@ -28,19 +38,19 @@ To give you an idea, here are the results:
 
 ![Map overview](images/overview.png)
 
-I know it seems a bit too zoomed-out, but it's to show the geographical scope of the dataset, which is North America. On the left, you can see the legend, which shows the state boundaries and categories of the plants. For the categories, I want to show which plants are less than 50% renewable, less than 100% renewable, and 100% renewable. Put the 100% renewable as a green dot that is smaller than other categories, since I want to focus more on the other categories.
+I know it seems a bit too zoomed-out, but it's to show the geographical scope of the dataset, which is North America. On the left, you can see the legend, which shows the state boundaries and categories of the plants. For the categories, I want to show which plants are less than 50% renewable, 50% to under 100% renewable, and 100% renewable. Put the 100% renewable as a green dot that is smaller than other categories, since I want to focus more on the other categories.
 
 #### Plants Pop Up
 
 ![Plants Pop Up](images/plant_pop_up.png)
 
-From the image above, we can see that the pop up tells a power plant named Springerville, located in Arizona, about its primary energy source, total capacity, and the percentage of renewable energy it made.
+From the image above, we can see that the pop up tells a power plant named Springerville about its primary energy source, total capacity, and the percentage of renewable energy it made.
 
 #### State Pop Up
 
 ![State Pop Up](images/state_pop_up.png)
 
-From the state pop-up image, it shows some information regarding renewable energy in Arizona. Based on the dataset, which is renewable power plants of 1 MW or more capacity, Arizona has 88 renewable power plants, with 8,009 MW as sum of all those plants' total capacity, and that 77.7% of energy produced is renewable.
+From the state pop-up image, it shows some information regarding renewable energy in Arizona. Based on the dataset, which is renewable power plants of 1 MW or more capacity, Arizona has 88 renewable power plants, with 8,009 MW as sum of all those plants' total capacity, and that 77.7% of their total capacity is renewable.
 
 In summary:
 
