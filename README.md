@@ -54,12 +54,12 @@ From the state pop-up image, it shows some information regarding renewable energ
 
 In summary:
 
-| Feature | Expression | What It Does |
-|---|---|---|
-| Colour categories | [style](expressions/style.arcade) | See map above |
-| Labels | [label](expressions/label.arcade) | ![Label](images/label.png) |
-| Plant pop-up | [plant](expressions/plant-popup.arcade) | ![Plant](images/plant-popup.png) |
-| State pop-up | [state](expressions/state-popup.arcade) | ![State](images/state-popup.png) |
+| Feature | What it does | Fields used | Code |
+|---|---|---|---|
+| Colour categories | Groups plants as below 50%, 50% to under 100%, and 100% renewable; returns a category, or "No data" if values are missing | Total Capacity, Total Renewable Capacity | [style.arcade](expressions/style.arcade) |
+| Labels | Shows plant name and capacity (MW), visible when zoomed in | Facility Name, Total Capacity | [label.arcade](expressions/label.arcade) |
+| Plant pop-up | Shows main energy source and renewable share; adds the primary renewable source when the share is below 50% | Primary Energy Source, Primary Renewable Energy Source, capacity fields | [plant-popup.arcade](expressions/plant-popup.arcade) |
+| State pop-up | Finds the plants inside the clicked state or province and shows their count, total capacity and renewable share | State name (boundary layer), plant capacity fields | [state-popup.arcade](expressions/state-popup.arcade) |
 
 [The Map in ArcGIS](https://arcg.is/0LfnCP2)
 
